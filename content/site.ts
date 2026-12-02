@@ -309,7 +309,7 @@ export const site = {
   legalName: "The Law & Lawyers (Advocates and Solicitors)",
   descriptor: "Advocates & Solicitors",
   established: "2021",
-  registrationNo: "UKFIRM06B06/24010088",
+  registrationNo: "UKFIRM0680624010088",
   constitution: "Registered Partnership Firm",
   copyrightYear: "2026",
 
@@ -387,7 +387,7 @@ export const site = {
 
   firm: {
     intro:
-      "The Law & Lawyers (Advocates and Solicitors) is a registered partnership firm of advocates based in Roorkee, District Haridwar, Uttarakhand (Registration No. UKFIRM06B06/24010088). Since 2021 the firm has advised individuals, businesses, real estate developers, corporate entities and financial institutions, with a particular focus on legal advisory, due diligence, transaction documentation and regulatory compliance.",
+      "The Law & Lawyers (Advocates and Solicitors) is a registered partnership firm of advocates based in Roorkee, District Haridwar, Uttarakhand (Registration No. UKFIRM0680624010088). Since 2021 the firm has advised individuals, businesses, real estate developers, corporate entities and financial institutions, with a particular focus on legal advisory, due diligence, transaction documentation and regulatory compliance.",
     second:
       "The firm's work spans real estate and property, land and revenue, banking and finance, corporate and commercial law, GST, income tax, intellectual property and statutory compliance. It verifies title, conducts due diligence, drafts and vets the instruments behind a transaction, and registers companies, partnership firms, LLPs, societies, trusts and associations of persons, along with their constitutional documents. The firm also assists with single-window clearances, business registrations, licences and statutory approvals for industrial and commercial undertakings, and represents clients before competent authorities, tribunals and forums.",
     vision:
@@ -420,7 +420,7 @@ export const site = {
     particulars: [
       { label: "Name", value: "The Law & Lawyers (Advocates and Solicitors)" },
       { label: "Constitution", value: "Registered Partnership Firm" },
-      { label: "Registration No.", value: "UKFIRM06B06/24010088" },
+      { label: "Registration No.", value: "UKFIRM0680624010088" },
       { label: "Established", value: "2021" },
       { label: "Office", value: "Roorkee, District Haridwar, Uttarakhand" },
       { label: "Partners", value: "2" },
