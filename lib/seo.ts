@@ -54,6 +54,7 @@ export const personJsonLd = (p: Partner) => ({
   honorificPrefix: "Advocate",
   jobTitle: `${p.title}, ${p.designation}`,
   url: absoluteUrl(`/partners/${p.slug}`),
+  ...(p.photo ? { image: absoluteUrl(p.photo.src) } : {}),
   worksFor: { "@id": `${siteUrl}/#firm` },
   knowsAbout: p.coreAreas,
 });

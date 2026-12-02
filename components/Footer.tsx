@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { site } from "@/content/site";
 import { MapCard } from "./MapCard";
+import { WhatsAppLink } from "./WhatsAppLink";
 import { Seal } from "./Seal";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -47,6 +48,12 @@ export function Footer() {
                   <a href={contact.phoneHref} className="link tnum">
                     {contact.phoneDisplay}
                   </a>
+                </dd>
+              </div>
+              <div className="grid grid-cols-[96px_minmax(0,1fr)] gap-3 border-b border-rule py-3">
+                <dt className="label label-2 pt-0.5">WhatsApp</dt>
+                <dd>
+                  <WhatsAppLink />
                 </dd>
               </div>
               <div className="grid grid-cols-[96px_minmax(0,1fr)] gap-3 border-b border-rule py-3">

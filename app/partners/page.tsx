@@ -24,7 +24,7 @@ export default function PartnersPage() {
       <Section id="profiles" num="01" label="Profiles" tone="paper-2">
         <div className="grid gap-x-12 gap-y-16 md:grid-cols-2">
           <PartnerCard partner={site.partners[0]} />
-          <PartnerCard partner={site.partners[1]} className="md:mt-20" />
+          <PartnerCard partner={site.partners[1]} />
         </div>
         <p className="mt-20">
           <Link href="/contact" className="link">

@@ -199,7 +199,7 @@ export default function HomePage() {
       <Section id="partners" num="06" label="Partners" tone="paper-2">
         <div className="grid gap-x-12 gap-y-16 md:grid-cols-2">
           <PartnerCard partner={site.partners[0]} />
-          <PartnerCard partner={site.partners[1]} className="md:mt-20" />
+          <PartnerCard partner={site.partners[1]} />
         </div>
         <p className="mt-16">
           <Link href="/partners" className="link">

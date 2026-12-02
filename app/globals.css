@@ -1315,6 +1315,19 @@ textarea.input {
   }
 }
 
+/* Clip-path wipe in pure CSS, for images that are the first thing on the page */
+.wipe-css {
+  animation: wipe-in 0.9s var(--ease) both;
+}
+@keyframes wipe-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
 /* Returning visitors who accepted the disclaimer this session never see the gate flash */
 html[data-gate="ok"] .gate {
   display: none !important; /* !important: it must beat the Tailwind display utilities on the element */

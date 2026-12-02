@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
 import { Glyph } from "./Glyph";
+import { WhatsAppLink } from "./WhatsAppLink";
 
 const isActive = (pathname: string, href: string) => pathname === href || pathname.startsWith(href + "/");
 
@@ -111,6 +112,7 @@ export function Header() {
             <a href={contact.phoneHref} className="link tnum hidden text-[0.9375rem] xl:inline-block">
               {contact.phoneDisplay}
             </a>
+            <WhatsAppLink variant="icon" className="-ml-4 xl:-ml-4" />
             <Link href="/contact" className="btn btn-outline">
               <span className="btn-label">{site.cta.enquiry}</span>
             </Link>
@@ -253,9 +255,10 @@ export function Header() {
                 </span>
               ))}
             </address>
-            <a href={contact.phoneHref} className="link tnum mt-4 text-lg" style={{ color: "inherit" }}>
+            <a href={contact.phoneHref} className="link tnum mt-4 block text-lg" style={{ color: "inherit" }}>
               {contact.phoneDisplay}
             </a>
+            <WhatsAppLink className="mt-4 text-lg" />
           </div>
         </div>
       )}

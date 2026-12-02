@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { site } from "@/content/site";
 import { splitLines } from "@/lib/text";
+import { WhatsAppLink } from "./WhatsAppLink";
 import { ConsultationCard } from "./ConsultationCard";
 import { RevealLines } from "./Reveal";
 
@@ -46,6 +47,9 @@ export function EnquiryBand({ perf = false }: { perf?: boolean }) {
               <a href={contact.phoneHref} className="link tnum">
                 {contact.phoneDisplay}
               </a>
+            </p>
+            <p className="t-small mt-1">
+              <WhatsAppLink />
             </p>
             <p className="t-small mt-1">
               <a href={`mailto:${contact.email}`} className="link break-all">

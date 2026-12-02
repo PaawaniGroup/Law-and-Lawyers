@@ -6,6 +6,7 @@ import { submitQuickEnquiry } from "@/app/contact/actions";
 import { site } from "@/content/site";
 import { matterOptions, QUICK_MESSAGE_MAX, type EnquiryField, type EnquiryState } from "@/lib/enquiry";
 import { Seal } from "./Seal";
+import { WhatsAppLink } from "./WhatsAppLink";
 
 const initial: EnquiryState = { status: "idle" };
 
@@ -49,7 +50,10 @@ export function QuickEnquiryForm() {
           <a href={site.contact.phoneHref} className="link tnum">
             {site.contact.phoneDisplay}
           </a>
-          .
+          , or message the firm on WhatsApp:
+        </p>
+        <p className="t-small mt-2">
+          <WhatsAppLink />
         </p>
       </div>
     );

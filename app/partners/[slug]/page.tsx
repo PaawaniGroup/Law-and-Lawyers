@@ -5,7 +5,7 @@ import { Glyph } from "@/components/Glyph";
 import { JsonLd } from "@/components/JsonLd";
 import { MaskLines } from "@/components/MaskLines";
 import { Portrait } from "@/components/Portrait";
-import { RevealRule, Wipe } from "@/components/Reveal";
+import { RevealRule } from "@/components/Reveal";
 import { getPartner, practicesLedBy, site } from "@/content/site";
 import { chunkSentences } from "@/lib/paragraphs";
 import { pageMeta, personJsonLd } from "@/lib/seo";
@@ -45,9 +45,10 @@ export default async function PartnerPage({ params }: { params: Params }) {
       <article aria-labelledby="page-title" className="wrap grid12 gap-y-14 pb-[clamp(72px,10vw,140px)] pt-8 lg:pt-16">
         {/* Left: portrait + credentials */}
         <div className="col-span-12 lg:col-span-4">
-          <Wipe>
+          {/* Above the fold, so the reveal is CSS-only: it must not wait for JavaScript. */}
+          <div className="wipe-css">
             <Portrait partner={partner} priority sizes="(min-width: 1024px) 30vw, 90vw" />
-          </Wipe>
+          </div>
           <h2 className="label label-brass mb-3 mt-10">Credentials</h2>
           <table className="dl-table">
             <caption className="sr-only">Credentials of Advocate {partner.name}</caption>

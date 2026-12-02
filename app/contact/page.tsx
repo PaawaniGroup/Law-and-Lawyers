@@ -3,6 +3,7 @@ import { ConsultationCard } from "@/components/ConsultationCard";
 import { FaqList } from "@/components/FaqList";
 import { MapCard } from "@/components/MapCard";
 import { OfficePhoto } from "@/components/OfficePhoto";
+import { WhatsAppLink } from "@/components/WhatsAppLink";
 import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
 import { photos, site } from "@/content/site";
@@ -42,6 +43,12 @@ export default function ContactPage() {
                   <a href={contact.phoneHref} className="link tnum">
                     {contact.phoneDisplay}
                   </a>
+                </dd>
+              </div>
+              <div className="grid grid-cols-[110px_minmax(0,1fr)] gap-4 border-b border-rule py-4">
+                <dt className="label label-2 pt-1">WhatsApp</dt>
+                <dd>
+                  <WhatsAppLink />
                 </dd>
               </div>
               <div className="grid grid-cols-[110px_minmax(0,1fr)] gap-4 border-b border-rule py-4">
