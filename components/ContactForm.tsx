@@ -33,6 +33,7 @@ export function ContactForm() {
   const [length, setLength] = useState(0);
   const summaryRef = useRef<HTMLDivElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
+  const consultationRef = useRef<HTMLInputElement>(null);
 
   // Submit through a transition (not the form `action` prop) so React does not clear the fields on error.
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -40,6 +41,13 @@ export function ContactForm() {
     const data = new FormData(e.currentTarget);
     startTransition(() => formAction(data));
   };
+
+  // Arriving from a "request the consultation" link: tick the option.
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("consultation") === "1" && consultationRef.current) {
+      consultationRef.current.checked = true;
+    }
+  }, []);
 
   useEffect(() => {
     if (state.status === "error") summaryRef.current?.focus();
@@ -123,7 +131,7 @@ export function ContactForm() {
             Nature of matter <span className="req" aria-hidden="true">*</span>
           </label>
           <div className="relative">
-            <select id="matter" name="matter" required aria-required="true" defaultValue="" aria-invalid={invalid("matter")} aria-describedby={describedBy("matter")} className="input pr-8">
+            <select id="matter" name="matter" required aria-required="true" defaultValue="" aria-invalid={invalid("matter")} aria-describedby={describedBy("matter")} className="input pr-10">
               <option value="" disabled>
                 Select
               </option>
@@ -133,7 +141,7 @@ export function ContactForm() {
                 </option>
               ))}
             </select>
-            <svg aria-hidden="true" width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" className="pointer-events-none absolute right-1 top-1/2 -translate-y-1/2">
+            <svg aria-hidden="true" width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2">
               <path d="M1 1.5l5 5 5-5" />
             </svg>
           </div>
@@ -188,6 +196,16 @@ export function ContactForm() {
           <input type="text" name="website" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
+
+      {site.features.consultation && (
+        <label className="check border border-rule p-4">
+          <input ref={consultationRef} type="checkbox" name="consultation" />
+          <span className="t-small">
+            <span className="font-medium">{site.consultation.optionLabel}</span>
+            <span className="ink-2 mt-1 block">{site.consultation.text}</span>
+          </span>
+        </label>
+      )}
 
       <div>
         <label className="check">

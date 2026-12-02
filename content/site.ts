@@ -40,6 +40,8 @@ export interface PracticeArea {
   slug: string;
   title: string;
   shortTitle: string;
+  /** Very short label for the services bar under the header. */
+  navTitle: string;
   intro: string;
   services: string[];
   /** Partner slugs, or "firm" when the brief names the firm as lead. */
@@ -52,6 +54,7 @@ const practiceAreas: PracticeArea[] = [
   {
     num: "01",
     slug: "property-real-estate",
+    navTitle: "Property",
     title: "Property & Real Estate Laws",
     shortTitle: "Property & Real Estate",
     intro: "Title verification, transaction documentation and RERA compliance for buyers, sellers, developers and lenders.",
@@ -71,6 +74,7 @@ const practiceAreas: PracticeArea[] = [
   {
     num: "02",
     slug: "land-revenue",
+    navTitle: "Land & Revenue",
     title: "Land & Revenue Laws",
     shortTitle: "Land & Revenue",
     intro: "Advice and documentation on revenue records, land use and ownership of agricultural and non-agricultural land.",
@@ -89,6 +93,7 @@ const practiceAreas: PracticeArea[] = [
   {
     num: "03",
     slug: "banking-finance",
+    navTitle: "Banking & Finance",
     title: "Banking & Finance Laws",
     shortTitle: "Banking & Finance",
     intro: "Title investigation, security documentation and legal opinions for banks, financial institutions and borrowers.",
@@ -108,6 +113,7 @@ const practiceAreas: PracticeArea[] = [
   {
     num: "04",
     slug: "corporate-commercial",
+    navTitle: "Corporate",
     title: "Corporate & Commercial Laws",
     shortTitle: "Corporate & Commercial",
     intro: "Incorporation, constitutional documents, governance and commercial contracts for businesses at every stage.",
@@ -128,6 +134,7 @@ const practiceAreas: PracticeArea[] = [
   {
     num: "05",
     slug: "regulatory-compliance",
+    navTitle: "Compliance",
     title: "Statutory & Regulatory Compliance",
     shortTitle: "Statutory & Regulatory Compliance",
     intro: "The registrations, licences, approvals and periodic filings a business needs to establish and operate lawfully.",
@@ -147,6 +154,7 @@ const practiceAreas: PracticeArea[] = [
   {
     num: "06",
     slug: "gst",
+    navTitle: "GST",
     title: "Goods & Services Tax (GST)",
     shortTitle: "GST",
     intro: "Registration, returns, notices and appeals under GST for businesses and commercial establishments.",
@@ -166,6 +174,7 @@ const practiceAreas: PracticeArea[] = [
   {
     num: "07",
     slug: "income-tax",
+    navTitle: "Income Tax",
     title: "Income Tax Laws",
     shortTitle: "Income Tax",
     intro: "Returns, notices, assessments and appeals, with representation before competent authorities and appellate forums.",
@@ -185,6 +194,7 @@ const practiceAreas: PracticeArea[] = [
   {
     num: "08",
     slug: "contracts-documentation",
+    navTitle: "Contracts",
     title: "Contracts & Legal Documentation",
     shortTitle: "Contracts & Legal Documentation",
     intro: "Drafting, review and vetting of the agreements and opinions that record a transaction.",
@@ -204,6 +214,7 @@ const practiceAreas: PracticeArea[] = [
   {
     num: "09",
     slug: "intellectual-property",
+    navTitle: "Trademark & IP",
     title: "Intellectual Property Rights",
     shortTitle: "Intellectual Property Rights",
     intro: "Trademark search, registration and protection, from filing to renewal.",
@@ -219,6 +230,7 @@ const practiceAreas: PracticeArea[] = [
   {
     num: "10",
     slug: "registrations",
+    navTitle: "Registrations",
     title: "Registrations & Business Facilitation",
     shortTitle: "Registrations & Business Facilitation",
     intro: "Registration of instruments and entities, and the permissions a new enterprise needs.",
@@ -314,7 +326,7 @@ export const site = {
   nav: [
     { href: "/firm", label: "The Firm" },
     { href: "/partners", label: "Partners" },
-    { href: "/practice", label: "Practice" },
+    { href: "/practice", label: "Services" },
     { href: "/contact", label: "Contact" },
   ],
 
@@ -322,6 +334,36 @@ export const site = {
     { href: "/disclaimer", label: "Disclaimer" },
     { href: "/privacy", label: "Privacy notice" },
     { href: "/terms", label: "Terms of use" },
+  ],
+
+  /**
+   * Switches. Set either to false to remove that feature everywhere (hero form, consultation offer).
+   * COMPLIANCE: a visible lead form and a priced consultation can be read as advertising or solicitation
+   * under Bar Council of India Rule 36. The firm's partners should confirm before keeping them on.
+   */
+  features: {
+    heroEnquiry: true,
+    consultation: true,
+  },
+
+  consultation: {
+    minutes: 10,
+    priceInr: 99,
+    title: "10-minute consultation",
+    text: "Speak with the firm about your matter for ten minutes. Request it through the form, and the firm will confirm the time and how to pay.",
+    optionLabel: "Request a 10-minute consultation (₹99)",
+  },
+
+  /** Registrations and filings, each linked to the practice page that covers it. Wording follows the firm's service lists. */
+  registrationsHub: [
+    { label: "Company incorporation and corporate registration", slug: "corporate-commercial" },
+    { label: "Partnership firms, LLPs, societies, trusts and AOPs", slug: "registrations" },
+    { label: "GST registration, amendment and cancellation", slug: "gst" },
+    { label: "MSME / Udyam registration", slug: "registrations" },
+    { label: "RERA project and agent registration", slug: "property-real-estate" },
+    { label: "Trademark search and registration", slug: "intellectual-property" },
+    { label: "Registration of sale, lease and gift deeds", slug: "registrations" },
+    { label: "Single window clearance and business establishment registrations", slug: "regulatory-compliance" },
   ],
 
   cta: {
@@ -437,6 +479,38 @@ export const site = {
       "This website is for information only and does not constitute advertising, solicitation or legal advice, in accordance with the rules of the Bar Council of India. No advocate–client relationship is created by its use.",
   },
 
+  /** Plain questions answered only from the firm's supplied copy. No legal advice, fees or outcomes. */
+  faqs: [
+    {
+      q: "What should I include when I send an enquiry?",
+      a: "Describe the matter briefly, the kind of assistance you need and any relevant deadline. If you have documents, tell the firm what is available.",
+    },
+    {
+      q: "Can I upload my documents through the website?",
+      a: "No. Please list the documents that are available in the enquiry form. The firm will confirm how to share them securely.",
+    },
+    {
+      q: "Does sending an enquiry create an advocate–client relationship?",
+      a: "No. Submitting the form does not create an advocate–client relationship, and confidential documents should not be sent through it.",
+    },
+    {
+      q: "What is the 10-minute consultation?",
+      a: "The firm offers a 10-minute consultation for ₹99. Tick the option on the enquiry form, and the firm will confirm the time and how to pay by phone or email. It is a short conversation, not an engagement, and it does not create an advocate–client relationship.",
+    },
+    {
+      q: "Who does the firm act for?",
+      a: "Individuals, businesses, real estate developers, corporate entities, and banks and financial institutions.",
+    },
+    {
+      q: "What are the steps in an assignment?",
+      a: "The firm first understands the matter, the documents available and any deadline. It then reviews the records, title, filings and the applicable law in detail, gives a clear opinion, identifies risks and prepares or vets the documents, and finally handles the registrations, filings and representation before the competent authority.",
+    },
+    {
+      q: "Where is the firm's office?",
+      a: "House No. 1380, Ganga Enclave, Roorkee, District Haridwar, Uttarakhand – 247667.",
+    },
+  ],
+
   partners,
   practiceAreas,
 };
@@ -502,6 +576,7 @@ export const legal = {
         paragraphs: ["To run the site and deliver your enquiry, the firm relies on these service providers, each acting on the firm's instructions:"],
         list: [
           "Resend, to deliver the enquiry to the firm by email, with Formspree as a fallback if that fails;",
+          "the database service that stores the enquiries you send, so that the firm does not lose them if an email fails. [Confirm provider and region.] You can ask for your enquiry to be erased at any time;",
           "Vercel, which hosts the website;",
           "Plausible, if enabled, for cookie-free visit counts. It loads only after you accept the disclaimer and it does not receive your name, phone number or email address;",
           "Google Maps, only if you press “Load map here” on the Contact page. Nothing from Google loads otherwise.",

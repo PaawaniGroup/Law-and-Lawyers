@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { site } from "@/content/site";
 import { splitLines } from "@/lib/text";
+import { ConsultationCard } from "./ConsultationCard";
 import { RevealLines } from "./Reveal";
 
 /** Full-width evergreen contact band (home and practice pages). */
@@ -20,6 +21,7 @@ export function EnquiryBand({ perf = false }: { perf?: boolean }) {
           <p className="label mb-8 opacity-90">Enquiries</p>
           <RevealLines lines={splitLines(enquiryBand.heading, 14)} tag="h2" id="band-heading" className="t-h1" />
           <p className="t-body mt-8 max-w-[52ch]">{enquiryBand.text}</p>
+          <ConsultationCard className="mt-10 max-w-[560px]" />
           <div className="mt-10">
             <Link href="/contact" className="btn btn-invert">
               <span className="btn-label">{site.cta.enquiry}</span>

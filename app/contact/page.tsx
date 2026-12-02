@@ -1,4 +1,6 @@
 import { ContactForm } from "@/components/ContactForm";
+import { ConsultationCard } from "@/components/ConsultationCard";
+import { FaqList } from "@/components/FaqList";
 import { MapCard } from "@/components/MapCard";
 import { OfficePhoto } from "@/components/OfficePhoto";
 import { PageHero } from "@/components/PageHero";
@@ -21,6 +23,7 @@ export default function ContactPage() {
       <Section id="details" num="01" label="Details & enquiry" tone="paper-2">
         <div className="grid gap-x-16 gap-y-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
           <div>
+            <ConsultationCard className="mb-12" />
             <h3 className="label label-brass border-t border-brass pt-3">Office</h3>
             <address className="t-body mt-4 not-italic">
               {site.legalName}
@@ -73,6 +76,9 @@ export default function ContactPage() {
             <ContactForm />
           </div>
         </div>
+      </Section>
+      <Section id="faq" num="02" label="Common questions">
+        <FaqList faqs={site.faqs} />
       </Section>
     </>
   );

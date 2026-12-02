@@ -1,15 +1,17 @@
 import Link from "next/link";
 import { Emblem } from "@/components/Emblem";
+import { Glyph } from "@/components/Glyph";
 import { EnquiryBand } from "@/components/EnquiryBand";
 import { HeroMap } from "@/components/HeroMap";
 import { JsonLd } from "@/components/JsonLd";
 import { MaskLines } from "@/components/MaskLines";
 import { OfficePhoto } from "@/components/OfficePhoto";
+import { QuickEnquiryForm } from "@/components/QuickEnquiryForm";
 import { PartnerCard } from "@/components/PartnerCard";
 import { PracticeGrid } from "@/components/PracticeGrid";
 import { RevealRule, Wipe } from "@/components/Reveal";
 import { Section } from "@/components/Section";
-import { photos, site } from "@/content/site";
+import { getPractice, photos, site } from "@/content/site";
 import { pageMeta, personJsonLd } from "@/lib/seo";
 import { splitLines } from "@/lib/text";
 
@@ -32,31 +34,60 @@ export default function HomePage() {
         <JsonLd key={p.slug} data={personJsonLd(p)} />
       ))}
 
-      {/* HERO */}
+      {/* HERO: headline, enquiry form (visible on arrival), then the supporting text. On small screens the form
+          follows the headline; on large screens it sits on the right across both rows. */}
       <section aria-labelledby="hero-heading" className="relative">
-        <div className="wrap grid12 items-start gap-y-12 pb-16 pt-8 lg:pt-14">
-          <div className="col-span-12 lg:col-span-7">
-            <p className="label label-2">
-              {hero.eyebrow}
-            </p>
-            <MaskLines tag="h1" id="hero-heading" lines={splitLines(hero.headline, 16)} className="t-display mt-8" />
-            <p className="mt-10 max-w-[48ch] text-[1.1875rem] leading-[1.6] text-ink-2">
-              {hero.subline}
-            </p>
-            <div className="mt-10 flex flex-wrap items-center gap-x-10 gap-y-6">
-              <Link href="/contact" className="btn">
-                <span className="btn-label">{site.cta.enquiry}</span>
-                <span className="arr" aria-hidden="true" />
-              </Link>
+        <div className="wrap grid12 items-start gap-y-8 pb-16 pt-6 lg:gap-y-0 lg:pt-6">
+          <div className={`col-span-12 lg:row-start-1 ${site.features.heroEnquiry ? "lg:col-span-6" : "lg:col-span-7"}`}>
+            <p className="label label-2">{hero.eyebrow}</p>
+            <MaskLines
+              tag="h1"
+              id="hero-heading"
+              lines={splitLines(hero.headline, 16)}
+              className={`mt-6 ${site.features.heroEnquiry ? "t-display !text-[clamp(2.5rem,5.2vw,4.75rem)]" : "t-display"}`}
+            />
+          </div>
+
+          {site.features.heroEnquiry ? (
+            <div id="enquiry" className="night col-span-12 scroll-mt-24 border border-rule p-5 sm:p-6 lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1 xl:col-span-5 xl:col-start-8">
+              <QuickEnquiryForm />
+            </div>
+          ) : (
+            <div className="col-span-12 mx-auto w-full max-w-[520px] lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:max-w-none">
+              <div className="night border border-rule p-3 sm:p-5">
+                <HeroMap />
+              </div>
+            </div>
+          )}
+
+          <div className={`col-span-12 lg:row-start-2 lg:mt-8 ${site.features.heroEnquiry ? "lg:col-span-6" : "lg:col-span-7"}`}>
+            <p className="max-w-[48ch] text-[1.1875rem] leading-[1.6] text-ink-2">{hero.subline}</p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-10 gap-y-5">
+              {!site.features.heroEnquiry && (
+                <Link href="/contact" className="btn">
+                  <span className="btn-label">{site.cta.enquiry}</span>
+                  <span className="arr" aria-hidden="true" />
+                </Link>
+              )}
               <Link href="/practice" className="link">
                 {site.cta.practice} <span className="a">→</span>
               </Link>
             </div>
-          </div>
-          <div className="col-span-12 mx-auto w-full max-w-[520px] lg:col-span-5 lg:max-w-none">
-            <div className="night border border-rule p-3 sm:p-5">
-              <HeroMap />
-            </div>
+
+            {site.features.consultation && (
+              <Link
+                href="/contact?consultation=1"
+                className="svc-cell mt-10 flex max-w-[520px] items-center justify-between gap-6 border border-rule p-5 no-underline"
+              >
+                <span>
+                  <span className="label label-brass block">{site.consultation.title}</span>
+                  <span className="t-small ink-2 mt-1 block">{site.consultation.text}</span>
+                </span>
+                <span className="t-display !text-[2.25rem] tnum shrink-0" aria-label={`${site.consultation.priceInr} rupees`}>
+                  ₹{site.consultation.priceInr}
+                </span>
+              </Link>
+            )}
           </div>
         </div>
         <div className="wrap">
@@ -67,8 +98,38 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* § 01 REGISTRATIONS: what can be registered, and where to go for it */}
+      <Section id="registrations" num="01" label="Registrations" tone="paper-2">
+        <p className="t-h3 ink-2 mb-10 max-w-[40ch]">Registrations and filings the firm assists with.</p>
+        <ul className="grid border-l border-t border-rule sm:grid-cols-2 lg:grid-cols-4">
+          {site.registrationsHub.map((item, i) => {
+            const area = getPractice(item.slug);
+            return (
+              <li key={item.label} className="border-b border-r border-rule">
+                <Link href={`/practice/${item.slug}`} className="svc-cell group flex h-full min-h-[190px] flex-col justify-between gap-6 p-5">
+                  <span className="flex items-start justify-between gap-3">
+                    <span className="label label-brass tnum">{String(i + 1).padStart(2, "0")}</span>
+                    {area && (
+                      <span className="text-ink">
+                        <Glyph slug={area.slug} size={36} />
+                      </span>
+                    )}
+                  </span>
+                  <span>
+                    <span className="t-h3 block !text-[1.1rem] !leading-snug">{item.label}</span>
+                    <span className="label label-2 mt-3 block">
+                      {area?.shortTitle} <span aria-hidden="true">→</span>
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </Section>
+
       {/* § 01 THE FIRM */}
-      <Section id="firm" num="01" label="The Firm" tone="paper-2">
+      <Section id="firm" num="02" label="The Firm">
         <RevealRule />
         <div className="mt-8 grid items-start gap-x-14 gap-y-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
           <div>
@@ -89,14 +150,14 @@ export default function HomePage() {
       </Section>
 
       {/* § 02 PRACTICE */}
-      <Section id="practice" num="02" label="Practice">
+      <Section id="practice" num="03" label="Practice" tone="paper-2">
         <p className="t-h3 ink-2 mb-10 max-w-[40ch]">{site.practiceIntro}</p>
         <PracticeGrid />
       </Section>
 
       {/* § 03 WHOM WE ACT FOR */}
-      <Section id="clients" num="03" label="Whom we act for" tone="night">
-        <div className="grid items-center gap-x-16 gap-y-12 md:grid-cols-[minmax(0,1fr)_280px]">
+      <Section id="clients" num="04" label="Whom we act for" tone="night">
+        <div className="grid items-center gap-x-16 gap-y-12 md:grid-cols-[minmax(0,1fr)_360px]">
           <ul className="flex flex-wrap font-serif text-[clamp(1.375rem,2.6vw,2.125rem)] leading-[1.35] tracking-[-0.01em]">
             {site.whomWeActFor.map((who, i) => (
               <li key={who} className="whitespace-nowrap">
@@ -110,12 +171,18 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
-          <Emblem name="portico" size={280} className="mx-auto text-brass" />
+          {site.features.heroEnquiry ? (
+            <div className="mx-auto w-full max-w-[360px]">
+              <HeroMap />
+            </div>
+          ) : (
+            <Emblem name="portico" size={280} className="mx-auto text-brass" />
+          )}
         </div>
       </Section>
 
       {/* § 04 HOW WE WORK */}
-      <Section id="method" num="04" label="How we work">
+      <Section id="method" num="05" label="How we work">
         <ol className="grid gap-x-8 gap-y-12 sm:grid-cols-2 xl:grid-cols-4">
           {site.howWeWork.map((step, i) => (
             <li key={step.num}>
@@ -129,7 +196,7 @@ export default function HomePage() {
       </Section>
 
       {/* § 05 PARTNERS */}
-      <Section id="partners" num="05" label="Partners" tone="paper-2">
+      <Section id="partners" num="06" label="Partners" tone="paper-2">
         <div className="grid gap-x-12 gap-y-16 md:grid-cols-2">
           <PartnerCard partner={site.partners[0]} />
           <PartnerCard partner={site.partners[1]} className="md:mt-20" />
@@ -142,7 +209,7 @@ export default function HomePage() {
       </Section>
 
       {/* § 06 PRINCIPLES */}
-      <Section id="principles" num="06" label="Principles" tone="night">
+      <Section id="principles" num="07" label="Principles" tone="night">
         <div className="grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1fr)_230px]">
           <Wipe>
             <ol className="ledger ledger-margin border-t border-rule lg:pl-14">

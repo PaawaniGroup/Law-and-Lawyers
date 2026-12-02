@@ -39,9 +39,8 @@ const instrument = Instrument_Sans({
 });
 const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400"], // the 500 weight is only used on the 404 stamp, where the browser's own bolding is fine
   display: "swap",
-  preload: false,
   variable: "--font-plex-mono",
 });
 

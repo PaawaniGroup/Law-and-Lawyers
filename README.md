@@ -37,6 +37,8 @@ configuration is needed.
 | `RESEND_FROM` | yes | Sender, e.g. `The Law & Lawyers <enquiries@lawandlawyers.in>`. The domain must be verified in Resend. |
 | `CONTACT_TO` | no | Recipient. Defaults to `advocate@lawandlawyers.in`. |
 | `FORMSPREE_ENDPOINT` | recommended | Fallback. Used if Resend fails or is not configured. Full endpoint URL. |
+| `DATABASE_URL` | recommended | PostgreSQL connection string for storing enquiries (see below). |
+| `ADMIN_USER` / `ADMIN_PASSWORD` | for /admin | Login for `/admin/enquiries`. No password (12+ characters) means no admin page. |
 | `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` | no | Enables Plausible analytics. It loads only **after** the visitor accepts the disclaimer. |
 
 How the enquiry form behaves:
@@ -46,6 +48,38 @@ How the enquiry form behaves:
   "could not be sent, please telephone…" message. It never reports a false success.
 - In development with no provider configured, the enquiry is logged to the terminal and the success state is shown, so the flow can be tested.
 - The rate limiter is in memory. On serverless hosting each instance has its own counter, so it blunts casual abuse only. For a hard limit, back it with a shared store such as Upstash Redis.
+
+### Enquiry backend, admin page and the two switches
+
+Both forms (the short one at the top of the home page, and the full one on /contact) share one pipeline
+(`lib/leads/`): validate with Zod, rate-limit, **email the firm** (Resend, then Formspree) **and save to a database**.
+An enquiry counts as received if either the email or the save worked, so nothing is lost when one channel is down.
+
+| Where the data goes | When |
+|---|---|
+| PostgreSQL | `DATABASE_URL` is set (Neon, Supabase, Vercel Postgres, RDS...). The `enquiries` table is created on first use. |
+| `./.data/enquiries.json` (git-ignored) | Development only, so the forms and admin page can be tried with no database. |
+| Email only | Production with no `DATABASE_URL`. |
+
+**Admin: `/admin/enquiries`.** Lists every enquiry (newest first), flags 10-minute consultation requests, lets you set
+a status (new / contacted / closed), download a CSV, and permanently delete one enquiry (for a data-erasure request under
+the DPDP Act). It is protected with HTTP Basic authentication in `proxy.ts`. **It does not exist (404) unless
+`ADMIN_PASSWORD` is set (12+ characters)**, so it can never be left open by accident. Use a long random password.
+Pages under `/admin` are `noindex` and disallowed in `robots.txt`.
+
+`npm run test:store` runs the exact production SQL against an in-memory PostgreSQL (PGlite): inserts, a SQL-injection
+attempt, null handling, status changes, delete.
+
+**Switches in `content/site.ts` (`features`).** `heroEnquiry` shows the form at the top of the home page (when `false` the
+hero returns to the survey drawing and a link to /contact). `consultation` shows the 10-minute, Rs 99 consultation offer
+(hero card, Services menu, contact band, Contact page, form option, FAQ). Set either to `false` and everything related
+disappears. No payment is taken on the site: the firm confirms the time and how to pay after the request.
+
+> **Compliance warning.** The original brief (Bar Council of India, Rule 36) said: no lead-capture forms or overlays, no
+> fee or pricing information, no "free consultation". A form at the very top of the home page and a priced consultation
+> offer can be read as advertising or solicitation, and the entry disclaimer asks visitors to confirm they are *not*
+> responding to any solicitation. These two features were added at the firm's explicit request. The partners should confirm
+> with the Bar Council of Uttarakhand (or their own counsel) before launch. `npm run check:banned` does not catch this.
 
 ## 3. Editing the copy: `content/site.ts`
 

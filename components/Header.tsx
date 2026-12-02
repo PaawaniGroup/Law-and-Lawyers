@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
+import { Glyph } from "./Glyph";
 
 const isActive = (pathname: string, href: string) => pathname === href || pathname.startsWith(href + "/");
 
@@ -12,6 +13,7 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [mobileServices, setMobileServices] = useState(false);
   const lastY = useRef(0);
   const ticking = useRef(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -126,6 +128,27 @@ export function Header() {
             <span aria-hidden="true" className="block h-[7px] w-5 border-y border-current" />
           </button>
         </div>
+
+        {/* Services bar: every service, always visible under the header. Scrolls sideways on small screens. */}
+        <nav aria-label="Services" className="services-bar border-t border-rule">
+          <div className="wrap">
+            <ul className="services-bar-list">
+              {site.practiceAreas.map((p) => {
+                const current = pathname === `/practice/${p.slug}`;
+                return (
+                  <li key={p.slug}>
+                    <Link href={`/practice/${p.slug}`} className="services-bar-link" aria-current={current ? "page" : undefined} title={p.title}>
+                      <span className="text-ink-2">
+                        <Glyph slug={p.slug} size={18} />
+                      </span>
+                      <span>{p.navTitle}</span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </nav>
       </header>
 
       {menuOpen && (
@@ -164,15 +187,59 @@ export function Header() {
             <ol className="border-t border-[color-mix(in_srgb,var(--paper)_28%,transparent)]">
               {site.nav.map((item, i) => (
                 <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="menu-link"
-                    onClick={() => setMenuOpen(false)}
-                    aria-current={isActive(pathname, item.href) ? "page" : undefined}
-                  >
-                    <span className="label">{String(i + 1).padStart(2, "0")}</span>
-                    {item.label}
-                  </Link>
+                  {item.href === "/practice" ? (
+                    <>
+                      <div className="flex items-stretch border-b border-[color-mix(in_srgb,var(--paper)_28%,transparent)]">
+                        <Link
+                          href={item.href}
+                          className="menu-link !border-b-0 flex-1"
+                          onClick={() => setMenuOpen(false)}
+                          aria-current={isActive(pathname, item.href) ? "page" : undefined}
+                        >
+                          <span className="label">{String(i + 1).padStart(2, "0")}</span>
+                          {item.label}
+                        </Link>
+                        <button
+                          type="button"
+                          className="label inline-flex min-h-[44px] min-w-[56px] items-center justify-center"
+                          aria-expanded={mobileServices}
+                          aria-controls="mobile-services"
+                          aria-label={mobileServices ? "Hide services" : "Show all services"}
+                          onClick={() => setMobileServices((v) => !v)}
+                        >
+                          <span aria-hidden="true" className="text-2xl leading-none">
+                            {mobileServices ? "−" : "+"}
+                          </span>
+                        </button>
+                      </div>
+                      {mobileServices && (
+                        <ul id="mobile-services" className="border-b border-[color-mix(in_srgb,var(--paper)_28%,transparent)] py-2">
+                          {site.practiceAreas.map((p) => (
+                            <li key={p.slug}>
+                              <Link
+                                href={`/practice/${p.slug}`}
+                                onClick={() => setMenuOpen(false)}
+                                className="flex min-h-[48px] items-center gap-4 py-2 font-serif text-[1.35rem] leading-tight"
+                              >
+                                <span className="label w-6 opacity-85">{p.num}</span>
+                                {p.shortTitle}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </>
+                  ) : (
+                    <Link
+                      href={item.href}
+                      className="menu-link"
+                      onClick={() => setMenuOpen(false)}
+                      aria-current={isActive(pathname, item.href) ? "page" : undefined}
+                    >
+                      <span className="label">{String(i + 1).padStart(2, "0")}</span>
+                      {item.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ol>
