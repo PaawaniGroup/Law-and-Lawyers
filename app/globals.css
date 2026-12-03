@@ -5,21 +5,21 @@
    Light is the default. Dark follows the system unless the visitor has
    chosen a theme with the toggle ([data-theme] on <html>).
 
-   --brass is for hairlines and decoration only. Brass-coloured TEXT uses
-   --brass-ink, a darker tone of the same hue, because #A88A55 on the
-   paper colour is about 2.9:1 and fails WCAG AA for text.
+   --brass (gold) is for hairlines and decoration only. Gold-coloured TEXT uses
+   --brass-ink, a darker tone of the same hue, because the plain gold on the
+   paper colour is under 3:1 and fails WCAG AA for text.
 ------------------------------------------------------------------- */
 :root {
-  --paper: #f4efe6;
-  --paper-2: #eae3d6;
-  --ink: #16191d;
-  --ink-2: #4a4f55;
-  --evergreen: #1e3b33;
-  --oxblood: #7a2430;
-  --brass: #a88a55;
-  --brass-ink: #6e5a2e;
-  --night: #080909;
-  --rule: rgba(22, 25, 29, 0.14);
+  --paper: #fdfcf8;
+  --paper-2: #eaf3ee;
+  --ink: #0d1b1a;
+  --ink-2: #3f4e4b;
+  --evergreen: #0a5c4a;
+  --oxblood: #ad1f2e;
+  --brass: #c8962b;
+  --brass-ink: #7a5800;
+  --night: #060d0b;
+  --rule: rgba(13, 27, 26, 0.14);
   --focus: var(--oxblood);
   --emboss-hi: rgba(255, 255, 255, 0.75);
   --grain-filter: none;
@@ -29,15 +29,15 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #111412;
-    --paper-2: #181c19;
-    --ink: #ece6da;
-    --ink-2: #a9a398;
-    --evergreen: #8fb5a4;
-    --oxblood: #c9707a;
-    --brass: #c2a574;
-    --brass-ink: #c2a574;
-    --rule: rgba(236, 230, 218, 0.14);
+    --paper: #09110f;
+    --paper-2: #0f1b18;
+    --ink: #eaf3ef;
+    --ink-2: #a9bdb6;
+    --evergreen: #4fc9a8;
+    --oxblood: #ff8e98;
+    --brass: #e3bb62;
+    --brass-ink: #e3bb62;
+    --rule: rgba(234, 243, 239, 0.16);
     --emboss-hi: rgba(255, 255, 255, 0.05);
     --grain-filter: invert(1);
     color-scheme: dark;
@@ -45,15 +45,15 @@
 }
 
 :root[data-theme="dark"] {
-  --paper: #111412;
-  --paper-2: #181c19;
-  --ink: #ece6da;
-  --ink-2: #a9a398;
-  --evergreen: #8fb5a4;
-  --oxblood: #c9707a;
-  --brass: #c2a574;
-  --brass-ink: #c2a574;
-  --rule: rgba(236, 230, 218, 0.14);
+  --paper: #09110f;
+  --paper-2: #0f1b18;
+  --ink: #eaf3ef;
+  --ink-2: #a9bdb6;
+  --evergreen: #4fc9a8;
+  --oxblood: #ff8e98;
+  --brass: #e3bb62;
+  --brass-ink: #e3bb62;
+  --rule: rgba(234, 243, 239, 0.16);
   --emboss-hi: rgba(255, 255, 255, 0.05);
   --grain-filter: invert(1);
   color-scheme: dark;
@@ -451,19 +451,19 @@ em,
 ------------------------------------------------------------------- */
 .night,
 .section.night {
-  --paper: #080909;
-  --paper-2: #111413;
-  --ink: #ece6da;
-  --ink-2: #a9a398;
-  --rule: rgba(236, 230, 218, 0.16);
-  --brass: #c2a574;
-  --brass-ink: #c2a574;
-  --oxblood: #c9707a;
-  --evergreen: #8fb5a4;
-  --focus: #ece6da;
+  --paper: #060d0b;
+  --paper-2: #0e1a17;
+  --ink: #eaf3ef;
+  --ink-2: #a9bdb6;
+  --rule: rgba(234, 243, 239, 0.18);
+  --brass: #e3bb62;
+  --brass-ink: #e3bb62;
+  --oxblood: #ff8e98;
+  --evergreen: #4fc9a8;
+  --focus: #eaf3ef;
   --emboss-hi: rgba(255, 255, 255, 0.05);
   --grain-filter: invert(1);
-  --row-hover: #111413;
+  --row-hover: #0e1a17;
   background: var(--paper);
   color: var(--ink);
 }
@@ -504,6 +504,12 @@ em,
   transform: translateY(-101%);
 }
 
+.logo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+}
 .wordmark {
   display: inline-flex;
   flex-direction: column;
@@ -1242,7 +1248,7 @@ textarea.input {
   background: var(--paper-2);
 }
 
-/* Services bar: all ten services, always visible under the header */
+/* Services bar: every service, always visible under the header */
 .services-bar {
   background: var(--paper);
 }
@@ -1272,6 +1278,12 @@ textarea.input {
 .services-bar-link > span:first-child {
   flex: none;
   display: inline-flex;
+}
+/* Twelve labels fit on one row only without the icons; icons return on very wide screens. */
+@media (min-width: 1024px) and (max-width: 1699px) {
+  .services-bar-link > span:first-child {
+    display: none;
+  }
 }
 .services-bar-link svg {
   flex: none;

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
 import { Glyph } from "./Glyph";
+import { Logo } from "./Logo";
 import { WhatsAppLink } from "./WhatsAppLink";
 
 const isActive = (pathname: string, href: string) => pathname === href || pathname.startsWith(href + "/");
@@ -87,10 +88,13 @@ export function Header() {
         data-hidden={hidden && !menuOpen}
         onFocusCapture={() => setHidden(false)}
       >
-        <div className="wrap flex h-[76px] items-center justify-between gap-6">
-          <Link href="/" className="wordmark" aria-label={`${site.name}, ${site.descriptor}. Home`}>
-            <span className="wordmark-name">{site.name}</span>
-            <span className="wordmark-sub">{site.descriptor.replace("and", "&")}</span>
+        <div className="wrap flex h-[84px] items-center justify-between gap-6">
+          <Link href="/" className="logo-link" aria-label={`${site.name}, ${site.descriptor}. Home`}>
+            <Logo size={56} />
+            <span className="wordmark">
+              <span className="wordmark-name">{site.name}</span>
+              <span className="wordmark-sub">{site.descriptor.replace("and", "&")}</span>
+            </span>
           </Link>
 
           <div className="hidden items-center gap-8 lg:flex">

@@ -4,7 +4,7 @@ import { Arrow } from "./Arrow";
 import { Glyph } from "./Glyph";
 import { RevealRule } from "./Reveal";
 
-/** Editorial numbered index of the ten practice areas. Rows, not cards. */
+/** Editorial numbered index of the practice areas. Rows, not cards. */
 export function PracticeIndex({ idPrefix = "pi", alwaysGlyph = false }: { idPrefix?: string; alwaysGlyph?: boolean }) {
   return (
     <ol aria-label="Practice areas">

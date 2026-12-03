@@ -1,5 +1,5 @@
 /**
- * Ten bespoke practice glyphs. 24px grid, 1.25px monoline stroke, round caps and joins.
+ * Bespoke practice glyphs, one per practice area. 24px grid, 1.25px monoline stroke, round caps and joins.
  * Every element is a <path> so that each can be drawn in with stroke-dashoffset.
  * Keep the keys in step with the practice slugs in content/site.ts.
  */
@@ -85,6 +85,19 @@ export const glyphs: Record<string, string[]> = {
     circle(12, 12, 5.8),
     "M10.3 15V9.2H12.4Q14 9.2 14 10.6Q14 12 12.4 12H10.3",
     "M12.5 12L14.2 15",
+  ],
+  // RERA Registration & Compliance: a building with a boundary line
+  rera: [
+    "M5 20.5V9L12 4L19 9V20.5",
+    "M3 20.5H21",
+    "M10 20.5V15H14V20.5",
+    "M8 11.5H9.6",
+    "M14.4 11.5H16",
+  ],
+  // ROC & Corporate Compliances: a filing folder with a tick
+  "roc-compliance": [
+    "M3 6.5H9L11 8.5H21V19.5H3Z",
+    "M8.5 14L11 16.5L15.5 12",
   ],
   // 10 Registrations & Business Facilitation: a stamp over a document
   registrations: [

@@ -48,7 +48,7 @@ const pairs = [
 ];
 
 // Near-black "night" panels (hero map, dark sections, footer). Same values in both themes.
-const night = { paper: "#080909", "paper-2": "#111413", ink: "#ece6da", "ink-2": "#a9a398", "brass-ink": "#c2a574", oxblood: "#c9707a", evergreen: "#8fb5a4" };
+const night = { paper: "#060d0b", "paper-2": "#0e1a17", ink: "#eaf3ef", "ink-2": "#a9bdb6", "brass-ink": "#e3bb62", oxblood: "#ff8e98", evergreen: "#4fc9a8" };
 const nightPairs = [
   ["Night: body text", "ink", "paper", 4.5],
   ["Night: secondary text", "ink-2", "paper", 4.5],
@@ -79,7 +79,7 @@ for (const [name, theme] of [["LIGHT", light], ["DARK", dark]]) {
     console.log(`${ok ? "PASS" : "FAIL"}  ${r.toFixed(2).padStart(5)}:1  (needs ${min})  ${desc}`);
   }
 }
-console.log(`\nBrass hairline (#A88A55 light / #C2A574 dark) is decorative only; it is never used for text.`);
+console.log(`\nGold hairline (#C8962B light / #E3BB62 dark) is decorative only; it is never used for text.`);
 console.log(`Raw --brass on paper (light): ${ratio(light.brass, light.paper).toFixed(2)}:1 (why text uses --brass-ink)`);
 console.log(failures ? `\n${failures} FAILURE(S)` : "\nAll pairs pass WCAG 2.2 AA in both themes.");
 process.exit(failures ? 1 : 0);

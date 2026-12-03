@@ -3,12 +3,12 @@ import { site } from "@/content/site";
 import { Glyph } from "./Glyph";
 
 /**
- * The ten practice areas as a ruled grid, like the khasra plot grid of a revenue map:
+ * The practice areas as a ruled grid, like the khasra plot grid of a revenue map:
  * hairlines only, no boxes. Each cell shows the glyph, number, title and how many services it covers.
  */
 export function PracticeGrid() {
   return (
-    <ol aria-label="Practice areas" className="grid grid-cols-2 border-l border-t border-rule md:grid-cols-5">
+    <ol aria-label="Practice areas" className="grid grid-cols-2 border-l border-t border-rule md:grid-cols-4 lg:grid-cols-6">
       {site.practiceAreas.map((p) => (
         <li key={p.slug} className="border-b border-r border-rule">
           <Link

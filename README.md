@@ -81,6 +81,37 @@ disappears. No payment is taken on the site: the firm confirms the time and how 
 > responding to any solicitation. These two features were added at the firm's explicit request. The partners should confirm
 > with the Bar Council of Uttarakhand (or their own counsel) before launch. `npm run check:banned` does not catch this.
 
+### Service pages: fees, documents, categories
+
+Each service page (`/practice/[slug]`) is generated from its entry in `content/site.ts`:
+
+- **Fees panel (right sidebar).** Set `fees` on a practice area to publish real amounts, e.g.
+  `fees: [{ label: "RERA project registration", amountInr: 15000 }]`. Until then a visible `[Confirm fee]` placeholder is
+  shown next to the service: **no fee is ever invented.** The 10-minute consultation price comes from `site.consultation`.
+  Turn the whole panel off with `features.pricing: false`.
+- **Documents required.** The `documents` list on each practice area. These lists were drafted for this site as an
+  *indicative* starting point (standard documents for each type of matter). **The partners must review every list before
+  launch.** The page tells visitors the firm will confirm what their matter needs, and not to upload documents.
+- **Categories.** RERA (`rera`) and ROC & Corporate Compliances (`roc-compliance`) are their own services, in the services
+  bar, the menu, the grids and the enquiry form. The RERA items were moved out of Property; the annual and periodic filing items
+  were moved out of Statutory & Regulatory Compliance, so nothing is listed twice. Add a new service by adding an entry
+  (and a glyph with the same key in `lib/glyphs.ts`); numbering follows the order of the array.
+- **Enquiry form in the sidebar** pre-selects the service and is recorded in the admin page as "Service page form".
+
+### Logo
+
+The official logo file has not been supplied. Until it is, the L&L seal drawn for this site is used (`components/Logo.tsx`).
+To use the official logo: put the file in `public/brand/` and set `logo` at the top of `content/site.ts`, e.g.
+`logo: { src: "/brand/logo.svg", width: 600, height: 200, alt: "The Law & Lawyers logo" }`. It then replaces the seal in the
+header and footer. (The seal remains the base of the favicon and the social-share image, in `app/icon.svg`, `app/apple-icon.png`,
+`public/og.png`; regenerate those with `npm run build:svgs` and `npm run build:og` after changing the artwork.)
+
+### Colour palette
+
+Defined once, in `app/globals.css` (light, dark, and the near-black "night" panels). Light: warm white `#FDFCF8`, mint-tinted
+alternate sections `#EAF3EE`, deep green `#0A5C4A` (buttons), gold `#C8962B` (rules; text uses the darker `#7A5800`), red `#AD1F2E`
+(links, focus ring, active underline). `npm run check:contrast` checks every text/background pair in both themes and on the dark panels.
+
 ## 3. Editing the copy: `content/site.ts`
 
 **All text lives in `content/site.ts`.** Edit it without touching any component. It contains the hero

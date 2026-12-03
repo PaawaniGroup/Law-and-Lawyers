@@ -17,7 +17,7 @@ export const metadata = pageMeta({
 export default function PracticePage() {
   return (
     <>
-      <PageHero eyebrow="Practice" title="Ten areas of practice." lead={site.practiceIntro} aside={<Emblem name="portico" size={230} />} />
+      <PageHero eyebrow="Practice" title="Twelve areas of practice." lead={site.practiceIntro} aside={<Emblem name="portico" size={230} />} />
       <Section id="index" num="01" label="Index">
         <p className="label label-2 tnum mb-10">
           {site.practiceAreas.length} areas of practice · {site.practiceAreas.reduce((n, p) => n + p.services.length, 0)} areas of work

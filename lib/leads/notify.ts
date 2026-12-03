@@ -21,7 +21,7 @@ function compose(l: LeadInput) {
     "Documents available for review (listed, not uploaded):",
     l.documents ?? "Not stated",
     "",
-    `Source: ${l.source === "hero" ? "home page form" : "contact page form"}`,
+    `Source: ${l.source === "hero" ? "home page form" : l.source === "service" ? "service page form" : "contact page form"}`,
     `Consent to process this information to respond to the enquiry: given (${new Date().toISOString()})`,
   ]
     .filter((x) => x !== null)

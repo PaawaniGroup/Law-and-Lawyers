@@ -1,4 +1,4 @@
-export type LeadSource = "hero" | "contact";
+export type LeadSource = "hero" | "contact" | "service";
 export type LeadStatus = "new" | "contacted" | "closed";
 export const LEAD_STATUSES: LeadStatus[] = ["new", "contacted", "closed"];
 

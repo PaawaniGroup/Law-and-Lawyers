@@ -48,6 +48,16 @@ export interface PracticeArea {
   leads: (PartnerSlug | "firm")[];
   related: string[];
   seoTitle: string;
+  /** Documents usually needed for this service. An indicative list; the firm confirms what each matter needs. */
+  documents: string[];
+  /** Fee rows for the pricing panel. `amountInr: null` shows a visible placeholder until the firm confirms the fee. */
+  fees?: FeeRow[];
+}
+
+export interface FeeRow {
+  label: string;
+  amountInr: number | null;
+  note?: string;
 }
 
 const practiceAreas: PracticeArea[] = [
@@ -62,17 +72,56 @@ const practiceAreas: PracticeArea[] = [
       "Legal due diligence, property title verification and preparation of Title Search Reports (TSR)",
       "Examination and verification of property ownership, title and revenue records",
       "Drafting and vetting of sale deeds, lease deeds, gift deeds, mortgage deeds and other property documents",
-      "RERA project and agent registration, renewal, extension and related approvals",
-      "RERA advisory, statutory compliance, periodic filings and project updates",
-      "Drafting of applications, replies and legal representation before RERA authorities and appellate tribunals",
       "Property transaction documentation, registration-related assistance and legal opinions on property title and ownership",
     ],
     leads: ["mayank-pal"],
-    related: ["land-revenue", "banking-finance", "registrations"],
+    related: ["rera", "land-revenue", "banking-finance"],
     seoTitle: "Property title verification and RERA registration, Uttarakhand",
+    documents: [
+      "Identity and address proof of the parties (Aadhaar, PAN)",
+      "The title deed or sale deed, and the earlier deeds in the chain of title",
+      "Latest revenue records, such as the khatauni and khasra extracts, as applicable",
+      "Mutation records and any inheritance or succession documents",
+      "Encumbrance details, and any existing mortgage or loan papers",
+      "Property tax receipts and utility bills",
+      "Approved layout or building plan and map, where applicable",
+      "Power of attorney or authority documents, where a representative acts for a party",
+      "Any existing agreement to sell or lease relating to the property",
+    ],
   },
   {
     num: "02",
+    slug: "rera",
+    navTitle: "RERA",
+    title: "RERA Registration & Compliance",
+    shortTitle: "RERA Registration & Compliance",
+    intro: "Registration of real estate projects and agents, regular compliances and proceedings under the Real Estate (Regulation and Development) Act, 2016.",
+    services: [
+      "RERA project registration",
+      "RERA agent registration",
+      "Renewal, extension and related approvals",
+      "Regular RERA compliances: periodic filings and project updates",
+      "RERA advisory and statutory compliance",
+      "Drafting of applications and replies",
+      "Legal representation before RERA authorities and appellate tribunals",
+    ],
+    leads: ["mayank-pal"],
+    related: ["property-real-estate", "land-revenue", "registrations"],
+    seoTitle: "RERA registration and compliance, Uttarakhand",
+    documents: [
+      "Promoter's identity proof and PAN, and the constitution documents of a company, firm or LLP",
+      "Title documents and proof of ownership or development rights over the land",
+      "Layout plan, sanctioned building plan and the approvals and NOCs obtained",
+      "Project details: land area, number of units and the proposed completion date",
+      "Details of the project's designated bank account",
+      "Drafts of the agreement for sale and the allotment letter",
+      "Architect, engineer and chartered accountant certificates, where required",
+      "For an agent: identity proof, PAN, address proof, photograph and business registration, if any",
+      "For renewals and compliance: the earlier registration certificate and the project's progress details",
+    ],
+  },
+  {
+    num: "03",
     slug: "land-revenue",
     navTitle: "Land & Revenue",
     title: "Land & Revenue Laws",
@@ -89,9 +138,19 @@ const practiceAreas: PracticeArea[] = [
     leads: ["mayank-pal"],
     related: ["property-real-estate", "registrations"],
     seoTitle: "Land and revenue law, Roorkee and Haridwar",
+    documents: [
+      "Identity and address proof of the applicant",
+      "Khatauni, khasra and other revenue record extracts for the land",
+      "Mutation orders and entries, and the documents on which they rest",
+      "Sale deed, gift deed, will or succession documents showing how the land was acquired",
+      "Partition deed, family settlement or demarcation papers, where relevant",
+      "Site map or survey sketch of the land",
+      "For change of land use (CLU): the application, ownership proof, site plan and the NOCs obtained",
+      "Land revenue and other tax receipts",
+    ],
   },
   {
-    num: "03",
+    num: "04",
     slug: "banking-finance",
     navTitle: "Banking & Finance",
     title: "Banking & Finance Laws",
@@ -109,9 +168,18 @@ const practiceAreas: PracticeArea[] = [
     leads: ["mayank-pal", "monika-bhandari"],
     related: ["property-real-estate", "contracts-documentation"],
     seoTitle: "Banking and finance documentation, Roorkee",
+    documents: [
+      "Loan sanction letter and loan agreement, if one exists",
+      "Identity and KYC documents of the borrower and the guarantors",
+      "Title documents of the property offered as security",
+      "Encumbrance details and the valuation report",
+      "Draft mortgage deed, guarantee or security agreement",
+      "For a company borrower: the memorandum and articles, board resolution and authority of the signatory",
+      "Credit information report, for credit information advisory",
+    ],
   },
   {
-    num: "04",
+    num: "05",
     slug: "corporate-commercial",
     navTitle: "Corporate",
     title: "Corporate & Commercial Laws",
@@ -128,11 +196,50 @@ const practiceAreas: PracticeArea[] = [
       "Corporate restructuring and business compliance advisory",
     ],
     leads: ["monika-bhandari"],
-    related: ["regulatory-compliance", "contracts-documentation", "registrations"],
+    related: ["roc-compliance", "regulatory-compliance", "contracts-documentation"],
     seoTitle: "Company incorporation and corporate law, Roorkee",
+    documents: [
+      "PAN and Aadhaar of the proposed directors, partners or members, with address proof and photographs",
+      "Proof of the registered office: rent agreement or ownership proof, NOC and a recent utility bill",
+      "Proposed names for the company, firm or LLP",
+      "Digital signature certificates and DIN, where applicable",
+      "Details of the business activity, capital and shareholding or profit-sharing",
+      "For due diligence: constitutional documents, registers, filings and existing contracts",
+      "For contracts: earlier drafts and the commercial terms agreed",
+    ],
   },
   {
-    num: "05",
+    num: "06",
+    slug: "roc-compliance",
+    navTitle: "ROC Filings",
+    title: "ROC & Corporate Compliances",
+    shortTitle: "ROC & Corporate Compliances",
+    intro: "Annual filings, statutory compliances and other filings with the Registrar of Companies, for companies and LLPs.",
+    services: [
+      "Annual filings with the Registrar of Companies (ROC)",
+      "Annual and periodic corporate compliances",
+      "Statutory filings and documentation",
+      "Event-based filings, such as changes in directors, registered office and share capital",
+      "Maintenance of statutory registers, minutes and records",
+      "Corporate governance and regulatory advisory",
+      "Corporate restructuring and business compliance advisory",
+      "Compliance documentation and regulatory due diligence",
+    ],
+    leads: ["monika-bhandari"],
+    related: ["corporate-commercial", "regulatory-compliance", "registrations"],
+    seoTitle: "ROC filings and company law compliance, Roorkee",
+    documents: [
+      "Certificate of incorporation, memorandum and articles of association (or LLP agreement), PAN and CIN or LLPIN",
+      "Audited financial statements: balance sheet, profit and loss account and the auditor's report",
+      "Board and shareholder resolutions, and minutes of meetings",
+      "Statutory registers, such as those of members, directors and charges",
+      "Details of directors, key managerial personnel and shareholders, with their DIN and KYC status",
+      "Digital signature certificates of the authorised signatories",
+      "Filings and challans of earlier years, to confirm the compliance status",
+    ],
+  },
+  {
+    num: "07",
     slug: "regulatory-compliance",
     navTitle: "Compliance",
     title: "Statutory & Regulatory Compliance",
@@ -140,19 +247,26 @@ const practiceAreas: PracticeArea[] = [
     intro: "The registrations, licences, approvals and periodic filings a business needs to establish and operate lawfully.",
     services: [
       "Statutory and regulatory compliance advisory",
-      "Annual and periodic corporate compliances",
-      "Statutory filings and documentation",
       "Business establishment registrations and regulatory approvals",
       "Industrial and commercial licences, permissions and approvals",
       "Single window clearance and investment facilitation-related assistance",
       "Compliance documentation and regulatory due diligence",
     ],
     leads: ["monika-bhandari"],
-    related: ["corporate-commercial", "registrations", "gst"],
+    related: ["roc-compliance", "corporate-commercial", "registrations"],
     seoTitle: "Statutory and regulatory compliance, Uttarakhand",
+    documents: [
+      "Registration certificates and constitution documents of the business",
+      "Proof of the business premises",
+      "Description of the business and its activities",
+      "Existing licences, registrations and approvals",
+      "Employee details, for establishment registrations",
+      "Earlier returns and filings, to confirm the compliance status",
+      "Identity proof and authority of the authorised signatory",
+    ],
   },
   {
-    num: "06",
+    num: "08",
     slug: "gst",
     navTitle: "GST",
     title: "Goods & Services Tax (GST)",
@@ -170,9 +284,18 @@ const practiceAreas: PracticeArea[] = [
     leads: ["monika-bhandari", "mayank-pal"],
     related: ["income-tax", "regulatory-compliance"],
     seoTitle: "GST and income tax matters, Roorkee",
+    documents: [
+      "PAN of the business or proprietor, and Aadhaar of the proprietor, partners or directors",
+      "Photographs of the proprietor, partners or directors",
+      "Proof of the constitution of the business: partnership deed, incorporation certificate or similar",
+      "Proof of the principal place of business: rent agreement with NOC, or ownership proof, and a utility bill or property tax receipt",
+      "Bank account proof: a cancelled cheque or the first page of the statement",
+      "Digital signature or authorisation letter for the authorised signatory",
+      "For notices and appeals: the notice or order, earlier returns, invoices and ledgers",
+    ],
   },
   {
-    num: "07",
+    num: "09",
     slug: "income-tax",
     navTitle: "Income Tax",
     title: "Income Tax Laws",
@@ -190,9 +313,17 @@ const practiceAreas: PracticeArea[] = [
     leads: ["monika-bhandari", "mayank-pal"],
     related: ["gst", "regulatory-compliance"],
     seoTitle: "Income tax notices, assessments and appeals, Roorkee",
+    documents: [
+      "PAN and Aadhaar of the assessee",
+      "Form 16 or 16A, Form 26AS and the Annual Information Statement",
+      "Bank statements and investment proofs",
+      "Capital gains documents: purchase and sale deeds, or contract notes",
+      "For a business: books of account, balance sheet and profit and loss account",
+      "Earlier returns, and any notice, intimation or assessment order received",
+    ],
   },
   {
-    num: "08",
+    num: "10",
     slug: "contracts-documentation",
     navTitle: "Contracts",
     title: "Contracts & Legal Documentation",
@@ -210,9 +341,17 @@ const practiceAreas: PracticeArea[] = [
     leads: ["monika-bhandari", "mayank-pal"],
     related: ["corporate-commercial", "property-real-estate", "banking-finance"],
     seoTitle: "Contract drafting and legal documentation, Roorkee",
+    documents: [
+      "Names, identity and address details of all parties",
+      "The commercial terms agreed, or a term sheet",
+      "Earlier drafts or related agreements",
+      "For a company or firm: constitution documents and proof of the signatory's authority",
+      "Details of the property, goods or services concerned, with the consideration, dates and obligations",
+      "Any documents the agreement refers to",
+    ],
   },
   {
-    num: "09",
+    num: "11",
     slug: "intellectual-property",
     navTitle: "Trademark & IP",
     title: "Intellectual Property Rights",
@@ -226,9 +365,17 @@ const practiceAreas: PracticeArea[] = [
     leads: ["firm"],
     related: ["corporate-commercial", "contracts-documentation"],
     seoTitle: "Trademark search and registration, Uttarakhand",
+    documents: [
+      "Identity and address proof of the applicant, and constitution documents if it is a company, firm or LLP",
+      "The mark to be registered: the word, or the logo as an image file",
+      "Description of the goods or services, to identify the class",
+      "Date of first use and proof of use, or a statement that the mark is proposed to be used",
+      "Power of attorney or authorisation, where the firm files on the applicant's behalf",
+      "For objections, oppositions and renewals: the notice, examination report or registration certificate",
+    ],
   },
   {
-    num: "10",
+    num: "12",
     slug: "registrations",
     navTitle: "Registrations",
     title: "Registrations & Business Facilitation",
@@ -246,6 +393,14 @@ const practiceAreas: PracticeArea[] = [
     leads: ["monika-bhandari", "mayank-pal"],
     related: ["corporate-commercial", "property-real-estate", "regulatory-compliance"],
     seoTitle: "Registration of instruments and business entities, Roorkee",
+    documents: [
+      "The instrument to be registered, with the stamp paper or e-stamp",
+      "Identity proof, address proof and photographs of the parties and the witnesses",
+      "PAN of the parties",
+      "Property details and revenue records, for registration of deeds",
+      "For a company, firm, LLP, society or trust: identity proofs of the members, the draft constitutional document, and proof of the registered office",
+      "For Udyam registration: Aadhaar, PAN, business address, bank account and the activity details of the business",
+    ],
   },
 ];
 
@@ -317,6 +472,13 @@ const partners: Partner[] = [
 ];
 
 export const site = {
+  /**
+   * The firm's official logo. Put the file in public/brand/ and set, for example:
+   *   logo: { src: "/brand/logo.svg", width: 600, height: 200, alt: "The Law & Lawyers logo" },
+   * Until then the L&L seal drawn for this site is used (components/Logo.tsx).
+   */
+  logo: undefined as Photo | undefined,
+
   name: "The Law & Lawyers",
   legalName: "The Law & Lawyers (Advocates and Solicitors)",
   descriptor: "Advocates & Solicitors",
@@ -358,6 +520,8 @@ export const site = {
   features: {
     heroEnquiry: true,
     consultation: true,
+    /** The fee panel on each service page. COMPLIANCE: fee information is restricted for advocates (Bar Council Rule 36). */
+    pricing: true,
   },
 
   consultation: {
@@ -374,9 +538,9 @@ export const site = {
     { label: "Partnership firms, LLPs, societies, trusts and AOPs", slug: "registrations" },
     { label: "GST registration, amendment and cancellation", slug: "gst" },
     { label: "MSME / Udyam registration", slug: "registrations" },
-    { label: "RERA project and agent registration", slug: "property-real-estate" },
+    { label: "RERA project and agent registration", slug: "rera" },
     { label: "Trademark search and registration", slug: "intellectual-property" },
-    { label: "Registration of sale, lease and gift deeds", slug: "registrations" },
+    { label: "Annual filings with the Registrar of Companies", slug: "roc-compliance" },
     { label: "Single window clearance and business establishment registrations", slug: "regulatory-compliance" },
   ],
 
@@ -462,7 +626,7 @@ export const site = {
     "The firm is led by two partners, Advocate Monika Bhandari and Advocate Mayank Pal, who oversee its advisory, documentation, due diligence and compliance work. Their practice together covers corporate and commercial matters, taxation, real estate and property, land and revenue, banking and finance documentation, and statutory compliance. Matters are handled collaboratively, combining practical experience with careful legal research.",
 
   practiceIntro:
-    "Legal advisory, documentation, due diligence and regulatory compliance across ten areas of law, for individuals, businesses, real estate developers, corporate entities and financial institutions.",
+    "Legal advisory, documentation, due diligence and regulatory compliance across twelve areas of law, for individuals, businesses, real estate developers, corporate entities and financial institutions.",
 
   contactIntro:
     "Tell us briefly about the matter, the assistance you need and any deadline that applies. If you have documents for review, list what is available. Please do not upload them here; we will confirm how to share them securely.",
@@ -715,3 +879,15 @@ export const photos = {
     alt: "The office floor with desks along the wall and a long working table in the foreground.",
   },
 } satisfies Record<string, Photo>;
+
+/**
+ * Fee rows for a service page. The firm sets `fees` on a practice area to publish real amounts. Until then a
+ * visible placeholder is shown: no fee is ever invented. The 10-minute consultation price comes from `site.consultation`.
+ */
+export const feesFor = (p: PracticeArea): FeeRow[] =>
+  p.fees ?? [
+    ...(site.features.consultation
+      ? [{ label: site.consultation.title, amountInr: site.consultation.priceInr as number | null }]
+      : []),
+    { label: `${p.shortTitle}: professional fee`, amountInr: null },
+  ];

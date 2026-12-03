@@ -2,6 +2,7 @@ import Link from "next/link";
 import { site } from "@/content/site";
 import { MapCard } from "./MapCard";
 import { WhatsAppLink } from "./WhatsAppLink";
+import { Logo } from "./Logo";
 import { Seal } from "./Seal";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -12,7 +13,7 @@ export function Footer() {
       <div className="wrap">
         <div className="grid12 gap-y-14">
           <div className="col-span-12 md:col-span-6 lg:col-span-3">
-            <Seal size={112} className="seal-spin text-evergreen" />
+            <Logo size={112} className="seal-spin" decorative={false} />
             <p className="mt-6 font-serif text-2xl leading-tight">{site.name}</p>
             <p className="label label-2 mt-2">{site.descriptor}</p>
             <nav aria-label="Footer" className="mt-8">

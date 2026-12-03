@@ -67,7 +67,7 @@ export default async function EnquiriesPage() {
               {r.deadline && <p className="t-small ink-2 mt-2 tnum">Deadline: {r.deadline}</p>}
               {r.documents && <p className="t-small ink-2 mt-2 whitespace-pre-wrap">Documents: {r.documents}</p>}
               <p className="label label-2 mt-3">
-                {r.source === "hero" ? "Home form" : "Contact form"} · {r.emailed ? "emailed" : "NOT emailed"}
+                {r.source === "hero" ? "Home form" : r.source === "service" ? "Service page form" : "Contact form"} · {r.emailed ? "emailed" : "NOT emailed"}
               </p>
             </div>
             <div className="flex flex-col gap-3">

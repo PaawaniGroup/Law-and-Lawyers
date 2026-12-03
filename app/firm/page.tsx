@@ -26,6 +26,20 @@ export default function FirmPage() {
         aside={<Emblem name="book" size={230} />}
       />
 
+      {/* The office, first thing on the page */}
+      <section aria-label="The firm's office" className="pb-[clamp(40px,6vw,80px)]">
+        <div className="wrap">
+          <OfficePhoto
+            photo={photos.workstations}
+            ratio="aspect-[4/3] sm:aspect-[16/8]"
+            position="50% 38%"
+            sizes="(min-width: 1320px) 1224px, 100vw"
+            priority
+            caption="The firm's office · House No. 1380, Ganga Enclave, Roorkee"
+          />
+        </div>
+      </section>
+
       <Section id="about" num="01" label="About" tone="paper-2">
         <p className="t-pull max-w-[58ch]">{firm.intro}</p>
         <p className="t-body ink-2 measure mt-10">{firm.second}</p>
@@ -34,17 +48,8 @@ export default function FirmPage() {
 
       <Section id="office" num="02" label="The office">
         <div className="grid gap-x-8 gap-y-10 md:grid-cols-12">
-          <OfficePhoto
-            photo={photos.workstations}
-            className="md:col-span-7"
-            ratio="aspect-square"
-            sizes="(min-width: 1024px) 55vw, 100vw"
-            caption="Workstations"
-          />
-          <div className="grid gap-y-10 md:col-span-5 md:mt-16">
-            <OfficePhoto photo={photos.corridor} ratio="aspect-[3/2]" sizes="(min-width: 1024px) 40vw, 100vw" caption="Entrance corridor" />
-            <OfficePhoto photo={photos.desks} ratio="aspect-[3/2]" sizes="(min-width: 1024px) 40vw, 100vw" caption="Working floor" />
-          </div>
+          <OfficePhoto photo={photos.corridor} className="md:col-span-6" ratio="aspect-[4/3]" sizes="(min-width: 1024px) 45vw, 100vw" caption="Entrance corridor" />
+          <OfficePhoto photo={photos.desks} className="md:col-span-6" ratio="aspect-[4/3]" sizes="(min-width: 1024px) 45vw, 100vw" caption="Working floor" />
         </div>
       </Section>
 

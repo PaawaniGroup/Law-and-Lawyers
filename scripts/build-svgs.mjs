@@ -12,7 +12,7 @@ const write = (rel, text) => {
   console.log(rel.padEnd(36), `${(text.length / 1024).toFixed(1)} KB`);
 };
 
-const EVERGREEN = "#1E3B33";
+const EVERGREEN = "#0A5C4A";
 const SERIF = "Newsreader, Georgia, 'Times New Roman', serif";
 const MONO = "'IBM Plex Mono', ui-monospace, Menlo, monospace";
 
@@ -33,17 +33,17 @@ write(
 // Favicon: simplified so it stays legible at 16-32px (no ring text)
 write(
   "app/icon.svg",
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#F4EFE6"/><g fill="none" stroke="${EVERGREEN}"><circle cx="32" cy="32" r="29" stroke-width="2.4"/><circle cx="32" cy="32" r="25" stroke-width="1"/></g><text x="32" y="40.5" text-anchor="middle" fill="${EVERGREEN}" font-family="${SERIF}" font-style="italic" font-size="25" letter-spacing="-1">L&amp;L</text></svg>`,
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#FDFCF8"/><g fill="none" stroke="${EVERGREEN}"><circle cx="32" cy="32" r="29" stroke-width="2.4"/><circle cx="32" cy="32" r="25" stroke-width="1"/></g><text x="32" y="40.5" text-anchor="middle" fill="${EVERGREEN}" font-family="${SERIF}" font-style="italic" font-size="25" letter-spacing="-1">L&amp;L</text></svg>`,
 );
 
 /* ---------- Hero map ---------- */
 const m = heroMap;
-const css = `.p{fill:transparent;stroke:#16191D;stroke-width:.9;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:d 1.2s cubic-bezier(.2,.7,.1,1) forwards;animation-delay:var(--d)}
-.p:hover{fill:rgba(30,59,51,.06)}.c{fill:none;stroke:#1E3B33;stroke-width:1.1;stroke-dasharray:1;stroke-dashoffset:1;animation:d 1.4s cubic-bezier(.2,.7,.1,1) .9s forwards}
-.k{fill:none;stroke:#F4EFE6;stroke-width:22}.f{fill:none;stroke:#4A4F55;stroke-width:.8}.g{fill:#F4EFE6;stroke:#7A2430;stroke-width:1}
-.t{font-family:${MONO};font-size:7.5px;fill:#4A4F55;text-anchor:middle;dominant-baseline:middle;letter-spacing:.04em}
+const css = `.p{fill:transparent;stroke:#0D1B1A;stroke-width:.9;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:d 1.2s cubic-bezier(.2,.7,.1,1) forwards;animation-delay:var(--d)}
+.p:hover{fill:rgba(10,92,74,.07)}.c{fill:none;stroke:#0A5C4A;stroke-width:1.1;stroke-dasharray:1;stroke-dashoffset:1;animation:d 1.4s cubic-bezier(.2,.7,.1,1) .9s forwards}
+.k{fill:none;stroke:#FDFCF8;stroke-width:22}.f{fill:none;stroke:#3F4E4B;stroke-width:.8}.g{fill:#FDFCF8;stroke:#AD1F2E;stroke-width:1}
+.t{font-family:${MONO};font-size:7.5px;fill:#3F4E4B;text-anchor:middle;dominant-baseline:middle;letter-spacing:.04em}
 @keyframes d{to{stroke-dashoffset:0}}
-@media (prefers-color-scheme:dark){.p{stroke:#ECE6DA}.p:hover{fill:rgba(143,181,164,.06)}.c{stroke:#8FB5A4}.k{stroke:#111412}.f{stroke:#A9A398}.g{fill:#111412;stroke:#C9707A}.t{fill:#A9A398}}
+@media (prefers-color-scheme:dark){.p{stroke:#EAF3EF}.p:hover{fill:rgba(79,201,168,.08)}.c{stroke:#4FC9A8}.k{stroke:#09110F}.f{stroke:#A9A398}.g{fill:#09110F;stroke:#FF8E98}.t{fill:#A9A398}}
 @media (prefers-reduced-motion:reduce){.p,.c{animation:none;stroke-dashoffset:0}}`;
 const mapSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${m.viewBox}" role="img" aria-label="Schematic survey drawing of land parcels crossed by a canal"><style>${css}</style>
 ${m.frame.map((d) => `<path class="f" d="${d}"/>`).join("")}<path class="f" d="${m.strip.line}"/>

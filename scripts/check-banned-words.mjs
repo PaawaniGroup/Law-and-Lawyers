@@ -10,10 +10,14 @@ const banned = [
   // §0.1 superlatives and solicitation
   "best", "top", "leading", "no\\. ?1", "premier", "expert in", "expertise", "foremost", "renowned", "award",
   "testimonial", "success rate", "matters handled", "cases won", "free consultation", "hire us", "book now",
-  "get started", "talk to a lawyer", "affordable", "cheap", "discount", "fee", "fees", "pricing", "price",
-  "years of experience in", "guarantee",
+  "get started", "talk to a lawyer", "affordable", "cheap", "discount",
+  "years of experience in", "we guarantee", "guaranteed",
 ];
+// Fee wording is allowed only because the firm switched on features.pricing / features.consultation.
+// It is reported as a NOTE (never a failure) so that it stays visible: Bar Council Rule 36 restricts fee information.
+const commercial = ["fee", "fees", "pricing", "price", "₹"];
 const re = new RegExp(`(?<![\\w-])(${banned.join("|")})(?![\\w-])`, "gi");
+const reCommercial = new RegExp(`(?<![\\w-])(${commercial.filter((w) => w !== "₹").join("|")})(?![\\w-])|₹`, "gi");
 
 const sitemap = await (await fetch(`${BASE}/sitemap.xml`)).text();
 const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
@@ -31,14 +35,17 @@ const visible = (html) => {
 };
 
 let hits = 0;
+const noted = [];
 for (const p of paths) {
   const res = await fetch(BASE + p);
   const text = visible(await res.text());
   const found = [...text.matchAll(re)].map((m) => m[0].toLowerCase());
+  if ([...text.matchAll(reCommercial)].length) noted.push(p);
   if (found.length) {
     hits += found.length;
     console.log(`FOUND  ${p}: ${[...new Set(found)].join(", ")}`);
   }
 }
+if (noted.length) console.log(`\nNOTE  fee/price wording appears on ${noted.length} page(s) (permitted by site.features; see the Rule 36 warning in the README).`);
 console.log(`\nScanned ${paths.length} pages for ${banned.length} banned terms: ${hits ? hits + " hit(s)" : "no banned words found"}.`);
 process.exit(hits ? 1 : 0);

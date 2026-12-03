@@ -58,6 +58,7 @@ export const quickEnquirySchema = z.object({
   description: z.string().trim().max(QUICK_MESSAGE_MAX, `Keep this within ${QUICK_MESSAGE_MAX} characters.`).optional(),
   consultation: checkbox,
   consent,
+  source: z.enum(["hero", "service"]).optional(),
   website: honeypot,
 });
 

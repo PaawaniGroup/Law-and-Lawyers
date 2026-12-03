@@ -36,7 +36,7 @@ export async function submitQuickEnquiry(_prev: EnquiryState, formData: FormData
   if (!parsed.success) return toFieldErrors(parsed.error.issues);
   const d = parsed.data;
   return processLead({
-    source: "hero",
+    source: d.source ?? "hero",
     name: d.name,
     phone: d.phone,
     email: clean(d.email),
